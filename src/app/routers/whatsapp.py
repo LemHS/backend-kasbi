@@ -40,6 +40,10 @@ def send_whatsapp_message(to: str, body: str):
     }
 
     response = requests.post(url, headers=headers, json=payload)
+    print("STATUS:", response.status_code)
+    print("BODY:", response.text)
+
+    response.raise_for_status()
 
     return response
 
