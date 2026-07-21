@@ -97,6 +97,7 @@ async def process_whatsapp_message(data: dict, request: Request):
             # graph = instansiate_chatbot_resources(request.app)["chatbot_graph"]
             # result_state: ChatbotState = graph.invoke(payload, config=config)
             anser = "Oke mas lemuel bisa dimasukin ke drive yang kemaren saja ya"
+            print("sent")
 
             send_whatsapp_message(to=from_number, body=anser)
         else:
