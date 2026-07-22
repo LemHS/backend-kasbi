@@ -78,27 +78,27 @@ async def process_whatsapp_message(data: dict, request: Request):
         if "text" in message.keys():
             user_text = message["text"]["body"]
 
-            # payload = ChatbotState(
-            #     query=user_text
-            # )
+            payload = ChatbotState(
+                query=user_text
+            )
 
-            # config = {
-            #     "configurable": {
-            #         "llm": OpenRouterModel(
-            #             model=get_settings().OPEN_ROUTER_MODEL,
-            #         ),
-            #         "session": session,
+            config = {
+                "configurable": {
+                    "llm": OpenRouterModel(
+                        model=get_settings().OPEN_ROUTER_MODEL,
+                    ),
+                    "session": session,
 
-            #         # ID buat checkpointing
-            #         "thread_id": None
-            #     }
-            # }
+                    # ID buat checkpointing
+                    "thread_id": None
+                }
+            }
 
-            # graph = instansiate_chatbot_resources(request.app)["chatbot_graph"]
-            # result_state: ChatbotState = graph.invoke(payload, config=config)
-            anser = "Oke mas lemuel bisa dimasukin ke drive yang kemaren saja ya"
+            graph = instansiate_chatbot_resources(request.app)["chatbot_graph"]
+            result_state: ChatbotState = graph.invoke(payload, config=config)
+            # anser = "Oke mas lemuel bisa dimasukin ke drive yang kemaren saja ya"
 
-            send_whatsapp_message(to=from_number, body=anser)
+            send_whatsapp_message(to=from_number, body=result_state["answer"])
         else:
             intro_template = """
                 Halo! Selamat datang di layanan informasi Balai Penjaminan Mutu Pendidikan (BPMP) Provinsi Papua. Saya Kasbi, Kawan Setia Berbagi Informasi, siap membantu Anda. 
